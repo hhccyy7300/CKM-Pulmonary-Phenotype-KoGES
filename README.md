@@ -35,6 +35,28 @@ install.packages(c("data.table", "openxlsx",
 
 The optional package `pdftools` checks PDF font embedding in script 08. Some figure scripts require locally installed fonts (including Times New Roman for script 08) and a working Cairo PDF device.
 
+## Software environment
+
+The analysis environment was recorded using R version 4.6.1 on Windows 11 (64-bit).
+
+The following package versions were installed in the recorded environment:
+
+| R package | Version |
+|---|---|
+| data.table | 1.18.6.1 |
+| openxlsx | 4.2.9 |
+| survival | 3.8.12 |
+| survminer | 0.5.2 |
+| lme4 | 2.1.0 |
+| lmerTest | 3.2.1 |
+| emmeans | 2.0.4 |
+| ggplot2 | 4.0.4 |
+| patchwork | 1.3.2 |
+| ragg | 1.6.0 |
+| svglite | 2.2.2 |
+| systemfonts | 1.3.4 |
+| pdftools | 3.9.1 |
+
 ## Running the analyses
 
 An authorized, privately staged KoGES RDS is required, including the precomputed CKM stage, associated derived risk indicators and the relevant original variables. The CKM classification workflow and restricted datasets are not included in this repository. Access to KoGES raw data alone is not sufficient to run these scripts without the staged input.
