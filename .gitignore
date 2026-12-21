@@ -1,0 +1,17 @@
+# Deny by default; track reviewed public files only.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CITATION.cff
+!/02_CKM_CVD_Cox.R
+!/03A_CKM_Lung_Trajectory_Comparison.R
+!/03B_CKM_Lung_Trajectory_Full_Adjusted.R
+!/04_CKM_Stage2_Lung_CVD.R
+!/05_CKM_Lung_Phenotype_PRISm.R
+!/06_CKM_Incident_Airflow_Obstruction.R
+!/07_CKM_Table1_Baseline_Characteristics.R
+!/08_CKM_Additional_Analysis.R
+!/Figure_KM_CVD.R
+!/Figure_Lung_Trajectory_Diagnostic.R
+!/Figure_Stage2_FEV1_KM_Diagnostic.R
