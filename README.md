@@ -33,7 +33,7 @@ install.packages(c("data.table", "openxlsx",
                    "svglite", "systemfonts"))
 ```
 
-The optional package `pdftools` checks PDF font embedding in script 08. Some figure scripts require locally installed fonts (including Arial for script 08) and a working Cairo PDF device.
+The optional package `pdftools` checks PDF font embedding in script 08. Some figure scripts require locally installed fonts (including Times New Roman for script 08) and a working Cairo PDF device.
 
 ## Running the analyses
 
