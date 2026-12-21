@@ -825,7 +825,13 @@ kidney_shapes <- c("No" = 16, "Yes" = 17)
 # =====================================================
 # [PAPER STYLE] Shared settings for Modules 15-21
 # =====================================================
-FONT <- "Arial"
+FONT <- "Times New Roman"
+# Register the font for the Windows screen graphics device.
+if (.Platform$OS.type == "windows") {
+  grDevices::windowsFonts(
+    "Times New Roman" = grDevices::windowsFont("TT Times New Roman")
+  )
+}
 COL  <- "#000000"
 LW   <- 0.32
 MS   <- 1.5
@@ -914,7 +920,7 @@ save_kidney_plot <- function(plot, filename,
                              out_dir = fig_dir) {
   stopifnot(width %in% c(85, 170), height > 0, height <= 225)
   if (!FONT %in% systemfonts::system_fonts()$family) {
-    stop("Arial is not available on this computer.")
+    stop(FONT, " is not available on this computer.")
   }
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -949,7 +955,7 @@ save_kidney_plot <- function(plot, filename,
     if (nrow(fonts) == 0L || !isTRUE(all(fonts$embedded))) {
       warning("PDF font embedding requires inspection: ", pdf_file)
     }
-    if (any(!grepl("Arial|Symbol", fonts$name,
+    if (any(!grepl("Times[[:space:]_-]*New[[:space:]_-]*Roman|Symbol", fonts$name,
                    ignore.case = TRUE))) {
       warning("Unexpected PDF font; inspect: ", pdf_file)
     }

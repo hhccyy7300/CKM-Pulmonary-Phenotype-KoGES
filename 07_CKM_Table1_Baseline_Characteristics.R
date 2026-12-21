@@ -258,37 +258,34 @@ continuous_table <- function(data, variable, label) {
     return(NULL)
   }
   
-  x_all <- data[[variable]]
-  
+  # UACR is skewed: use median [Q1-Q3] and Kruskal-Wallis,
+  # matching the manuscript. All other continuous summaries use mean +/- SD.
+  format_continuous <- function(x) {
+    if (all(is.na(x))) return(NA_character_)
+    if (variable == "UACR") {
+      q <- quantile(x, probs = c(0.25, 0.50, 0.75), na.rm = TRUE)
+      sprintf("%.1f [%.1f–%.1f]", q[2], q[1], q[3])
+    } else {
+      sprintf("%.1f ± %.1f", mean(x, na.rm = TRUE), sd(x, na.rm = TRUE))
+    }
+  }
+
   out <- data.frame(
     Variable = label,
-    Overall = sprintf(
-      "%.1f ± %.1f",
-      mean(x_all, na.rm = TRUE),
-      sd(x_all, na.rm = TRUE)
-    ),
+    Overall = format_continuous(data[[variable]]),
     stringsAsFactors = FALSE
   )
-  
   for (s in levels(data$CKM_stage)) {
-    
-    x <- data[[variable]][
-      data$CKM_stage == s
-    ]
-    
-    out[[s]] <- sprintf(
-      "%.1f ± %.1f",
-      mean(x, na.rm = TRUE),
-      sd(x, na.rm = TRUE)
-    )
+    out[[s]] <- format_continuous(data[[variable]][data$CKM_stage == s])
   }
-  
-  fit <- aov(
-    data[[variable]] ~ data$CKM_stage
-  )
-  
-  p <- summary(fit)[[1]][["Pr(>F)"]][1]
-  
+
+  if (variable == "UACR") {
+    p <- kruskal.test(data[[variable]] ~ data$CKM_stage)$p.value
+  } else {
+    fit <- aov(data[[variable]] ~ data$CKM_stage)
+    p <- summary(fit)[[1]][["Pr(>F)"]][1]
+  }
+
   out$P_value <- signif(p, 3)
   
   out
@@ -320,8 +317,11 @@ categorical_table <- function(data, variable, label) {
     temp[[variable]]
   )
   
-  if (nrow(tbl) < 2) {
-    p <- NA
+  # The manuscript reports no omnibus P for spirometric phenotype.
+  # Retain its descriptive counts and percentages, without reporting a
+  # potentially unreliable asymptotic chi-square P for sparse cells.
+  if (variable == "Spiro_group" || nrow(tbl) < 2) {
+    p <- NA_real_
   } else {
     p <- suppressWarnings(
       chisq.test(tbl)$p.value
@@ -529,6 +529,17 @@ Table1_FINAL <- rbind(
 
 Table1_FINAL
 
+# Separate exploratory QC, not a manuscript Table 1 P-value.
+phenotype_tab <- table(tab1$Spiro_group, tab1$CKM_stage)
+phenotype_qc <- suppressWarnings(chisq.test(phenotype_tab))
+Phenotype_omnibus_QC <- data.frame(
+  Test = "Exploratory Pearson chi-square; not reported in manuscript Table 1",
+  P_value = phenotype_qc$p.value,
+  Minimum_expected_count = min(phenotype_qc$expected),
+  Cells_expected_below_5 = sum(phenotype_qc$expected < 5),
+  Total_cells = length(phenotype_qc$expected)
+)
+
 # ============================================================
 # 15. Export aggregate Excel tables
 # ============================================================
@@ -550,7 +561,10 @@ openxlsx::write.xlsx(
       Continuous_Table,
     
     "Categorical_variables" =
-      Categorical_Table
+      Categorical_Table,
+
+    "Phenotype_omnibus_QC" =
+      Phenotype_omnibus_QC
     
   ),
   

@@ -8,6 +8,10 @@
 # by this script; generated outputs still require disclosure review.
 # The crude trajectory models are retained to reproduce this module's
 # original aggregate output, not to replace the fully adjusted primary models.
+# The transition summaries are exploratory observed-event counts among all
+# baseline-normal participants, including those without observed follow-up.
+# Their percentages are not follow-up-restricted incidence or risk estimates.
+# Use script 06 for the manuscript incident-airflow-obstruction analysis.
 # =============================================================================
 
 library(data.table)
@@ -434,7 +438,10 @@ for (i in seq_len(nrow(transition_summary))) {
 
 
 # ============================================================
-# 12. Observed incident PRISm and obstruction by CKM stage
+# 12. Exploratory observed phenotype transitions by CKM stage
+# Denominators include all baseline-normal participants. A participant with
+# no observed follow-up phenotype retains a zero event indicator.
+# Do not interpret these percentages as incidence risks or rates.
 # ============================================================
 
 PRISm_by_stage <- aggregate(
@@ -495,6 +502,16 @@ FEV1pp_slope_df <-
 FVCpp_slope_df <-
   as.data.frame(FVCpp_slope)
 
+Transition_notes <- data.frame(
+  Note = c(
+    "Exploratory counts of any observed PRISm or airflow obstruction after baseline.",
+    "Denominator: all participants with normal baseline spirometry, including those without observable follow-up.",
+    "Participants with no observed event retain a zero indicator; the percentages are not incidence risks or rates.",
+    "For the manuscript follow-up-restricted incident airflow obstruction analysis, use script 06."
+  ),
+  stringsAsFactors = FALSE
+)
+
 openxlsx::write.xlsx(
   
   list(
@@ -524,7 +541,10 @@ openxlsx::write.xlsx(
       PRISm_by_stage,
     
     "Incident_obstruction" =
-      Obstruction_by_stage
+      Obstruction_by_stage,
+    
+    "Transition_notes" =
+      Transition_notes
   ),
   
   file = file.path(

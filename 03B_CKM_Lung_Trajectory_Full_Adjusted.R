@@ -293,6 +293,40 @@ RATIO_full_pairwise <- as.data.frame(
   )
 )
 
+# Publication contrasts: comparison stage minus Stage 0.
+# Nominal 95% CIs; Holm adjustment within the three Stage 0 contrasts
+# for each outcome. Keep the original six-pair nominal results above.
+stage0_comparisons <- function(slopes, outcome) {
+  z <- as.data.frame(summary(
+    contrast(slopes, method = "trt.vs.ctrl", ref = 1, adjust = "none"),
+    infer = c(TRUE, TRUE),
+    adjust = "none"
+  ))
+  z$P_Holm <- p.adjust(z$p.value, method = "holm")
+  z$Outcome <- outcome
+  z
+}
+
+Table2B_Stage0_Holm <- rbind(
+  stage0_comparisons(FEV1pp_full_slope, "FEV1 % predicted"),
+  stage0_comparisons(FVCpp_full_slope, "FVC % predicted"),
+  stage0_comparisons(RATIO_full_slope, "FEV1/FVC")
+)
+
+Model_sample_sizes <- data.frame(
+  Outcome = c("FEV1", "FVC", "FEV1/FVC"),
+  Participants = c(
+    unname(lme4::ngrps(model_FEV1pp_full)[["ID"]]),
+    unname(lme4::ngrps(model_FVCpp_full)[["ID"]]),
+    unname(lme4::ngrps(model_RATIO_full)[["ID"]])
+  ),
+  Observations = c(
+    nobs(model_FEV1pp_full),
+    nobs(model_FVCpp_full),
+    nobs(model_RATIO_full)
+  )
+)
+
 # ============================================================
 # 8. Full-adjusted predicted trajectories
 # ============================================================
@@ -445,6 +479,10 @@ Interaction_P <- data.frame(
   )
 )
 
+# Supplementary Table S2A: Bonferroni across the three outcomes.
+Interaction_P$P_Bonferroni <- p.adjust(
+  Interaction_P$P_stage_time, method = "bonferroni"
+)
 Interaction_P
 
 # ============================================================
@@ -510,7 +548,13 @@ openxlsx::write.xlsx(
       Interaction_P,
 
     "Slope_plot_data" =
-      Slope_all_full
+      Slope_all_full,
+
+    "Table2B_Stage0_Holm" =
+      Table2B_Stage0_Holm,
+
+    "Model_sample_sizes" =
+      Model_sample_sizes
 
   ),
 

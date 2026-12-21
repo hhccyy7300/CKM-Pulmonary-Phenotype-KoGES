@@ -12,11 +12,11 @@ This repository contains downstream analysis and figure scripts only. The CKM st
 |---|---|
 | 02_CKM_CVD_Cox.R | Incident cardiovascular disease analysis |
 | 03A_CKM_Lung_Trajectory_Comparison.R | Crude and smoking-adjusted trajectory models |
-| 03B_CKM_Lung_Trajectory_Full_Adjusted.R | Fully adjusted primary trajectory models |
+| 03B_CKM_Lung_Trajectory_Full_Adjusted.R | Fully adjusted primary trajectory models; Stage 0 contrasts with Holm-adjusted P values and nominal 95% CIs |
 | 04_CKM_Stage2_Lung_CVD.R | Baseline lung function and incident CVD within stage 2 |
-| 05_CKM_Lung_Phenotype_PRISm.R | Percent-predicted lung function and spirometric phenotypes |
+| 05_CKM_Lung_Phenotype_PRISm.R | Baseline spirometric phenotypes and exploratory observed transitions (not incidence risks) |
 | 06_CKM_Incident_Airflow_Obstruction.R | Incident airflow obstruction |
-| 07_CKM_Table1_Baseline_Characteristics.R | Baseline characteristics by CKM stage |
+| 07_CKM_Table1_Baseline_Characteristics.R | Baseline characteristics by CKM stage; UACR median [Q1-Q3] and Kruskal-Wallis test |
 | 08_CKM_Additional_Analysis.R | Additional kidney analyses, sensitivity analyses, stage 1 subgroups, follow-up assessment and figures |
 | Figure_KM_CVD.R | CVD Kaplan–Meier figure |
 | Figure_Lung_Trajectory_Diagnostic.R | Diagnostic trajectory and slope plots |
@@ -53,7 +53,9 @@ Run scripts 02–08 using the same path settings, preferably in separate R sessi
 
 ## Reproducibility
 
-The cleaned scripts have not been rerun against restricted KoGES data in the review environment. The study team should verify the correct private staging variant, analytic sample counts, complete final figure code, software versions and agreement with manuscript results before creating the archived release.
+The study team reran the previous public-code draft locally against the authorized staged dataset and checked major outputs for the primary analyses, CVD and airflow obstruction analyses, baseline characteristics and additional analyses. This revision adds the manuscript-oriented Holm-adjusted Stage 0 comparisons, clarifies the exploratory denominator in script 05, and aligns the UACR descriptive summary and test in script 07 with the manuscript. Script 05 retains the original exploratory counts; the denominator includes participants without observed follow-up. Use script 06 for the manuscript incident-airflow-obstruction analysis. Script 07 leaves the phenotype omnibus P value unreported in the manuscript table and exports a separate exploratory chi-square diagnostic.
+
+The revised files and the final figure-generation workflow should be checked again before archiving. Exact R and package versions should be recorded using `sessionInfo()`. Some figure scripts are diagnostic rather than final manuscript figure scripts.
 
 ## License and citation
 
