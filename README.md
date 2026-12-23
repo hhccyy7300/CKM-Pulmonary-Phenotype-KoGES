@@ -18,6 +18,7 @@ This repository contains downstream analysis and figure scripts only. The CKM st
 | 06_CKM_Incident_Airflow_Obstruction.R | Incident airflow obstruction |
 | 07_CKM_Table1_Baseline_Characteristics.R | Baseline characteristics by CKM stage; UACR median [Q1-Q3] and Kruskal-Wallis test |
 | 08_CKM_Additional_Analysis.R | Additional kidney analyses, sensitivity analyses, stage 1 subgroups, follow-up assessment and figures |
+| 09_CKM_Stage0_vs_Stage1to3_FVC.R | Stage 0 versus combined stages 1–3 FVC analysis and sensitivity analysis excluding baseline spirometry |
 | Figure_KM_CVD.R | CVD Kaplan–Meier figure |
 | Figure_Lung_Trajectory_Diagnostic.R | Diagnostic trajectory and slope plots |
 | Figure_Stage2_FEV1_KM_Diagnostic.R | Diagnostic stage 2 Kaplan–Meier plot |
