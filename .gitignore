@@ -12,6 +12,7 @@
 !/06_CKM_Incident_Airflow_Obstruction.R
 !/07_CKM_Table1_Baseline_Characteristics.R
 !/08_CKM_Additional_Analysis.R
+!/09_CKM_Stage0_vs_Stage1to3_FVC.R
 !/Figure_KM_CVD.R
 !/Figure_Lung_Trajectory_Diagnostic.R
 !/Figure_Stage2_FEV1_KM_Diagnostic.R
